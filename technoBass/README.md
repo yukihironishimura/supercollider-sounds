@@ -32,6 +32,7 @@ Or run the eighth-note pattern in `technoBass_pbind.scd`
 | `cutoff` | 700 | RLPF cutoff; the filter envelope opens it at the attack |
 | `rq` | 0.25 | Resonance (smaller = stronger) |
 | `decay` | 0.2 | Amp envelope decay; the filter envelope uses `decay * 0.7` so it closes first |
+| `subGain` | 0.5 | Sub-oscillator gain. 0.75–1.0 for a heavier weight |
 | `pan` | 0 | Stereo position |
 | `out` | 0 | Output bus |
 
