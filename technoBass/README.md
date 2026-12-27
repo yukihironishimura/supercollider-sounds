@@ -28,7 +28,8 @@ Or run the eighth-note pattern in `technoBass_pbind.scd`
 |---|---|---|
 | `midinote` | 33 | Note number (33 = A1, 40 = E2) |
 | `detune` | 0.5 | Detune amount as a percentage of the fundamental frequency. `1` moves the side oscillators ±1% (e.g. A1: 54.4 / 55 / 55.6 Hz) |
-| `amp` | 0.4 | Amplitude |
+| `drive` | 0.8 | Amount of `tanh` saturation. Higher values increase density and presence, but can soften the groove if pushed too far |
+| `amp` | 0.52 | Final output amplitude after `tanh` |
 | `cutoff` | 700 | RLPF cutoff; the filter envelope opens it at the attack |
 | `rq` | 0.25 | Resonance (smaller = stronger) |
 | `decay` | 0.2 | Amp envelope decay; the filter envelope uses `decay * 0.7` so it closes first |

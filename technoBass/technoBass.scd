@@ -5,10 +5,13 @@
 // 基音のSaw（0.5倍）を芯として残し、上下デチューンは各0.25倍で添える。
 // detune=0 なら3基とも基音（合計1.0倍で従来のSaw 1基とほぼ同じ音量）
 // subGain: サブオシレータ SinOsc(freq/2) の係数。初期値0.5、重くしたいときは0.75〜1.0
+// drive: tanhへ入れる強さ（飽和量）。amp: tanh後の最終音量。
+//   旧式 (sig * env * 0.4).tanh は drive=0.4, amp=1.0 と同じ。
+//   聴き比べで drive=0.8 を選び、RMSを旧設定にそろえるため amp=0.52 とした。
 
 (
 SynthDef(\technoBass, {
-    arg out = 0, midinote = 33, detune = 0.5, amp = 0.4,
+    arg out = 0, midinote = 33, detune = 0.5, drive = 0.8, amp = 0.52,
         cutoff = 700, rq = 0.25, decay = 0.2, pan = 0, subGain = 0.5;
     var freq = midinote.midicps;
     var detuneHz = (freq * detune / 100).round(0.1);
@@ -21,7 +24,7 @@ SynthDef(\technoBass, {
         cutoff * EnvGen.kr(Env.perc(0.001, decay * 0.7), 1, 2, 1),
         rq
     );
-    Out.ar(out, Pan2.ar((sig * env * amp).tanh, pan));
+    Out.ar(out, Pan2.ar((sig * env * drive).tanh * amp, pan));
 }).add;
 )
 
