@@ -8,11 +8,12 @@
 // drive: tanhへ入れる強さ（飽和量）。amp: tanh後の最終音量。
 //   旧式 (sig * env * 0.4).tanh は drive=0.4, amp=1.0 と同じ。
 //   聴き比べで drive=0.8 を選び、RMSを旧設定にそろえるため amp=0.52 とした。
+// cutoff=900, rq=0.25 は120 BPMフレーズの聴き比べで選択（2026-12-28）。
 
 (
 SynthDef(\technoBass, {
     arg out = 0, midinote = 33, detune = 0.5, drive = 0.8, amp = 0.52,
-        cutoff = 700, rq = 0.25, decay = 0.2, pan = 0, subGain = 0.5;
+        cutoff = 900, rq = 0.25, decay = 0.2, pan = 0, subGain = 0.5;
     var freq = midinote.midicps;
     var detuneHz = (freq * detune / 100).round(0.1);
     var osc = (Saw.ar(freq) * 0.5)
