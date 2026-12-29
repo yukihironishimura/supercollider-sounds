@@ -57,5 +57,7 @@ SynthDef(\isonouraWaves, {
 // 使い方(サーバー起動後):
 // a = Synth(\isonouraWaves, [\brightness, 0]);   // 録音寄り
 // a.set(\brightness, 1);                          // 現場の耳寄り
-// a.set(\windNoise, 1);                           // with Wind版
+// a.set(\windNoise, 1);                           // 風オン(with Wind版)
+// a.set(\windNoise, 0);                           // 風オフ(初期値、理想化した波)
+// a.set(\windNoise, 0.5);                         // 間の値も可
 // a.set(\gate, 0);                                // 止める

@@ -19,7 +19,9 @@ a = Synth(\isonouraWaves);        // default: brightness 1.6, wind 0.28
 a.set(\brightness, 0);            // dark, close to the raw recording
 a.set(\brightness, 1);            // brighter, more foam hiss
 a.set(\wind, 0.5);                // more low-frequency wind rumble
-a.set(\windNoise, 1);             // "with Wind": gusting wind layer
+a.set(\windNoise, 1);             // wind on: "with Wind" gusting layer
+a.set(\windNoise, 0);             // wind off: idealized waves (default)
+a.set(\windNoise, 0.5);           // values in between work too
 a.set(\gate, 0);                  // stop
 ```
 
