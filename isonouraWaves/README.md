@@ -19,6 +19,7 @@ a = Synth(\isonouraWaves);        // default: brightness 1.6, wind 0.28
 a.set(\brightness, 0);            // dark, close to the raw recording
 a.set(\brightness, 1);            // brighter, more foam hiss
 a.set(\wind, 0.5);                // more low-frequency wind rumble
+a.set(\windNoise, 1);             // "with Wind": gusting wind layer
 a.set(\gate, 0);                  // stop
 ```
 
@@ -31,6 +32,11 @@ a.set(\gate, 0);                  // stop
 - `wind` (default 0.28) — amount of low-frequency rumble. More low end
   makes the waves sound larger in scale. 風の低域の量。多いと
   大掛かりな波に聞こえる。
+- `windNoise` (default 0) — gusting wind layer, like wind buffeting a
+  phone microphone. The default is an idealized wave sound without
+  wind; set to 1 for the "with Wind" version, closer to the raw
+  recording. 突風の風の層。初期値は風なしの理想化した波の音で、
+  1にすると録音に近い風入りになる。
 - `swellRate` (default 0.09) — speed of the slow wave-group swell.
   波の群れのうねりの速さ。
 - `amp`, `seed`, `gate`, `out` — level, random seed, start/stop, bus.

@@ -15,9 +15,9 @@
 
 SynthDef(\isonouraWaves, {
     arg out = 0, amp = 1.0, brightness = 1.6, swellRate = 0.09,
-        wind = 0.28, seed = 1234, gate = 1;
+        wind = 0.28, seed = 1234, gate = 1, windNoise = 0;
     var swellSlow, swellMid, swell, foam, cutoff, hissGain;
-    var common, indep, src, low, mid, hiss, sig, env;
+    var common, indep, src, low, mid, hiss, sig, env, gust, windSig;
 
     RandSeed.kr(1, seed);
 
@@ -42,7 +42,13 @@ SynthDef(\isonouraWaves, {
     hiss = LPF.ar(HPF.ar({ WhiteNoise.ar } ! 2, 2800), 9000)
         * foam * 0.22 * hissGain;
 
-    sig = (low * 2.0) + (mid * 2.0) + hiss;
+    // 風の層(windNoise > 0 で有効): 突風でうねる低域のバサバサ感
+    gust = (LFNoise2.kr(0.23).range(0, 1).pow(2) * 0.7)
+        + (LFNoise2.kr(0.07).range(0, 1) * 0.3);
+    windSig = LPF.ar((common * 0.9) + (indep * 0.45), 380)
+        * (0.25 + (gust * 1.4)) * (0.7 + (LFNoise1.kr(2.5).range(0, 1) * 0.6))
+        * windNoise * 0.65;
+    sig = (low * 2.0) + (mid * 2.0) + hiss + windSig;
     sig = LeakDC.ar(sig);
     env = EnvGen.kr(Env.asr(2, 1, 2), gate, doneAction: 2);
     Out.ar(out, (sig * amp).tanh * env);
@@ -51,4 +57,5 @@ SynthDef(\isonouraWaves, {
 // 使い方(サーバー起動後):
 // a = Synth(\isonouraWaves, [\brightness, 0]);   // 録音寄り
 // a.set(\brightness, 1);                          // 現場の耳寄り
+// a.set(\windNoise, 1);                           // with Wind版
 // a.set(\gate, 0);                                // 止める

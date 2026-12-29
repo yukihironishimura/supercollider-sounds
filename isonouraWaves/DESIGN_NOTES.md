@@ -41,3 +41,13 @@ Two 20.7 s videos of waves at Isonoura beach, Wakayama.
   low end matched the shoreline better.
 - Final default, chosen by listening comparison on 2026-12-29:
   `brightness 1.6`, `wind 0.28` (between G 1.4/0.35 and H 1.8/0.2).
+- On site, attention rests on the waves and the wind goes unnoticed;
+  in a recording, the wind suddenly stands out. A microphone has no
+  attention. So the default is an idealized wave sound — the waves as
+  heard while listening to them — rather than a copy of the recording.
+  現場では波に集中しているため風は気にならないが、録音になると
+  風が気になりだす。マイクには注意がない。初期値は録音のコピー
+  ではなく、理想化した波の音。
+- `windNoise` adds the wind back as a gusting low-frequency layer
+  ("with Wind"). At 1, energy below 300 Hz rises to about 74%,
+  close to the recordings (68% / 79%).
