@@ -15,6 +15,12 @@ SuperColliderで作る音色のコード置き場。音色ごとにフォルダ�
   サブSinOsc、RLPF、tanhサチュレーション。132 BPM・A1/E2の
   8分音符Pbind付き。
 
+- [`isonouraWaves/`](isonouraWaves/) — Ocean waves modeled from a field
+  recording at Isonoura beach, Wakayama. Three layers of filtered noise
+  (low rumble, wave body, foam hiss) driven by slow random swells.
+  磯の浦の波の録音解析から作った波の音。ノイズ3層と2段のうねりで
+  波の寄せては引く感じを再現する。
+
 ## Usage / 使い方
 
 1. Boot the server in the SuperCollider IDE (`s.boot;`).

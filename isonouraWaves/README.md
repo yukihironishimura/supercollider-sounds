@@ -1,0 +1,39 @@
+# isonouraWaves
+
+Ocean waves modeled from a field recording at Isonoura beach, Wakayama,
+Japan (2026-12-29). Pink noise is split into three layers — a low rumble,
+the body of the waves, and the hiss of foam after a wave breaks — driven
+by two slow random swells (wave groups and individual waves).
+
+和歌山・磯の浦で撮った波の動画の音を解析して、SuperColliderで
+再現した音色。ピンクノイズを低域のうなり・波の胴体・崩れたあとの
+泡のシャーの3層に分け、波の群れと個々の波の2段のうねりで動かす。
+
+## Usage / 使い方
+
+Boot the server (`s.boot;`), evaluate the SynthDef in
+`isonouraWaves.scd`, then:
+
+```supercollider
+a = Synth(\isonouraWaves);        // default: brightness 1.6, wind 0.28
+a.set(\brightness, 0);            // dark, close to the raw recording
+a.set(\brightness, 1);            // brighter, more foam hiss
+a.set(\wind, 0.5);                // more low-frequency wind rumble
+a.set(\gate, 0);                  // stop
+```
+
+## Parameters / パラメータ
+
+- `brightness` (default 1.6) — opens the filter and raises the foam
+  hiss. 0 is the dark recording itself; higher values sound closer to
+  the shoreline. 明るさ。0が録音そのままの暗さ、上げるほど泡の
+  シャーが増えて波打ち際に近づく。
+- `wind` (default 0.28) — amount of low-frequency rumble. More low end
+  makes the waves sound larger in scale. 風の低域の量。多いと
+  大掛かりな波に聞こえる。
+- `swellRate` (default 0.09) — speed of the slow wave-group swell.
+  波の群れのうねりの速さ。
+- `amp`, `seed`, `gate`, `out` — level, random seed, start/stop, bus.
+
+See `DESIGN_NOTES.md` for the recording analysis and the listening
+comparisons behind the default values.
