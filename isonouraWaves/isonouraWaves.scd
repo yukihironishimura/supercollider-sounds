@@ -1,3 +1,13 @@
+// 磯の浦の波
+// 引数:
+//   amp        全体の音量
+//   brightness 明るさ。0で録音寄りの暗さ、1.6が初期値(現場の耳寄り)
+//   swellRate  波の群れのうねりの速さ
+//   wind       低周波のうなりの量。多いと大掛かりな波に聞こえる
+//   seed       乱数の種。同じ値なら同じうねりになる
+//   gate       0にするとフェードアウトして止まる
+//   windNoise  風の層。0で風なし(初期値)、1で風あり
+
 SynthDef(\isonouraWaves, {
     arg out = 0, amp = 1.0, brightness = 1.6, swellRate = 0.09,
         wind = 0.28, seed = 1234, gate = 1, windNoise = 0;
