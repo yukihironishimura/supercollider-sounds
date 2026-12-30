@@ -7,10 +7,14 @@
 //   seed       乱数の種。同じ値なら同じうねりになる
 //   gate       0にするとフェードアウトして止まる
 //   windNoise  風の層。0で風なし(初期値)、1で風あり
+//   foamAmt    泡のシャーの量。波が崩れた後の高音
+//   swellDepth うねりの深さ。0で一定、1で初期値、大きいほど寄せ引きが強い
+//   width      ステレオの広がり。0でモノラル寄り、1で初期値
 
 SynthDef(\isonouraWaves, {
     arg out = 0, amp = 1.0, brightness = 1.6, swellRate = 0.09,
-        wind = 0.28, seed = 1234, gate = 1, windNoise = 0;
+        wind = 0.28, seed = 1234, gate = 1, windNoise = 0,
+        foamAmt = 1.0, swellDepth = 1.0, width = 1.0;
     var swellSlow, swellMid, swell, foam, cutoff, hissGain;
     var common, indep, src, low, mid, hiss, sig, env, gust, windSig;
 
@@ -20,6 +24,7 @@ SynthDef(\isonouraWaves, {
     swellSlow = LFNoise2.kr(swellRate).range(0, 1);
     swellMid  = LFNoise2.kr(0.35).range(0, 1);
     swell = (swellSlow * 0.65 + swellMid * 0.35).linlin(0.15, 0.85, 0, 1).clip(0, 1).pow(1.8);
+    swell = (0.5 + ((swell - 0.5) * swellDepth)).clip(0, 1);
     // 泡の音は波が崩れた少し後に出る
     foam = DelayN.kr(swell, 2, 0.8);
 
@@ -30,12 +35,12 @@ SynthDef(\isonouraWaves, {
     // 共通成分+左右独立成分でステレオ相関 約0.66 を狙う
     common = PinkNoise.ar;
     indep = { PinkNoise.ar } ! 2;
-    src = (common * 0.8) + (indep * 0.55);
+    src = (common * 0.8 * (1.5 - (0.5 * width))) + (indep * 0.55 * width);
 
     low  = LPF.ar(src, 220) * (0.15 + (swell * 0.85)) * wind;
     mid  = RLPF.ar(src, cutoff, 0.7) * (0.1 + (swell * 1.5));
     hiss = LPF.ar(HPF.ar({ WhiteNoise.ar } ! 2, 2800), 9000)
-        * foam * 0.22 * hissGain;
+        * foam * 0.22 * hissGain * foamAmt;
 
     // 風の層(windNoise > 0 で有効): 突風でうねる低域のバサバサ感
     gust = (LFNoise2.kr(0.23).range(0, 1).pow(2) * 0.7)

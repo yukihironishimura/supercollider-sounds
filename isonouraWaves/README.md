@@ -41,6 +41,13 @@ a.set(\gate, 0);                  // stop
   1にすると録音に近い風入りになる。
 - `swellRate` (default 0.09) — speed of the slow wave-group swell.
   波の群れのうねりの速さ。
+- `foamAmt` (default 1) — amount of foam hiss after a wave breaks.
+  泡のシャーの量。波が崩れた後の高音。
+- `swellDepth` (default 1) — depth of the swell. 0 is constant,
+  higher values make the waves surge and recede more strongly.
+  うねりの深さ。0で一定、大きいほど寄せ引きが強い。
+- `width` (default 1) — stereo width. 0 is close to mono.
+  ステレオの広がり。0でモノラル寄り。
 - `amp`, `seed`, `gate`, `out` — level, random seed, start/stop, bus.
 
 See `DESIGN_NOTES.md` for the recording analysis and the listening
